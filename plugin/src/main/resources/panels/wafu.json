@@ -1,0 +1,22 @@
+{
+  "_说明": "和风像素主题：米色和纸底、朱漆标题栏、木色格子。客户端要装 ShadowFish-wafu 资源包（贴图在 assets/shadowui/textures/gui/shadowfish/wafu/）。",
+  "textures": true,
+  "prefix": "shadowfish/wafu/",
+  "pixelSnap": true,
+  "colors": {
+    "title": "#FFF4E0",
+    "text": "#2A2421",
+    "muted": "#6B5A48",
+    "price": "#9E2B1B",
+    "bid": "#345531",
+    "button": "#FFF4E0",
+    "buttonHover": "#F6D872",
+    "buttonDisabled": "#BFAE86",
+    "tab": "#2A2421",
+    "tabOn": "#FFF4E0",
+    "input": "#2A2421",
+    "placeholder": "#8C7A62",
+    "textShadow": "false",
+    "hudText": "#2A2421"
+  }
+}

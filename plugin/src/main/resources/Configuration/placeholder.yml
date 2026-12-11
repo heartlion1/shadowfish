@@ -1,0 +1,5 @@
+# 文案里的符号：{prefix}、{star} 等。先换变量（{fish}、{player}…）再换这里的符号。
+prefix: '&8[&b钓鱼&8] '
+star: '&e★'
+arrow: '&7»'
+line: '&8&m                              '

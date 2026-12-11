@@ -1,0 +1,108 @@
+# ShadowFish 钓鱼 主配置
+# 键名照 DreamFish 的 config.yml 写法（Configuration.*）。这份是插件自带的样例：
+# 把原来 plugins/DreamFish/ 整个文件夹复制成 plugins/ShadowFish/ 就会直接用你自己的配置，
+# 没写的键用这里的默认值；本插件新增的设置都在最下面 Configuration.Shadow 里。
+Configuration:
+  General:
+    Locale: zh                 # 语言文件 Language/lang_<Locale>.yml
+  Utility:
+    Tooltip: true
+    Currency: 贝               # 货币名，显示在价格后面
+  Effect:
+    Range: 16                  # 粒子和音效发给多少格内的玩家
+  Database:
+    Server_Type: SQLite        # SQLite（单服，plugins/ShadowFish/Database/player.db）或 MySQL（多个子服共用）
+    Server_Identifier: ''      # 表名前缀，比如 survival → survival_shadowfish_players
+    Periode_Save: 300          # 每隔多少秒把在线玩家的数据写盘（下线、关服也会写）
+    Client_Host: localhost
+    Client_Port: 3306
+    Client_Database: minecraft
+    Client_Username: root
+    Client_Password: ''        # 口令只在这里读，插件不会把它写进日志
+  Support:
+    Enable_SkillAPI: false     # 钓获时给 SkillAPI 职业经验（反射调用，没在服务器上测过）
+    SkillAPI_Multiplier: 1.0   # 给的职业经验 = 鱼的 Exp × 这个倍率
+  Menu:
+    # 每页的开关和权限（权限写 null 表示不限）。页：Main 主页、Player 玩家数据、Career 钓鱼生涯（图鉴）、
+    # Guide 向导、Buy_Bait 买饵、Sell_Bait 卖饵、Sell_Fish 卖鱼
+    Enable_Main: true
+    Permission_Main: null
+    Enable_Player: true
+    Permission_Player: null
+    Enable_Career: true
+    Permission_Career: null
+    Enable_Guide: true
+    Permission_Guide: null
+    Enable_Buy_Bait: true
+    Permission_Buy_Bait: null
+    Enable_Sell_Bait: true
+    Permission_Sell_Bait: null
+    Enable_Sell_Fish: true
+    Permission_Sell_Fish: null
+  Rod:
+    Lures_Max_Tension: 100     # 线的张力上限（满级「耐力」加成在这基础上加百分比）
+    Default_Pull: 12           # 右键收线一次加多少张力
+    Default_Speed: 1.0         # 收线速度倍率（满级「速度」加成在这基础上加百分比）
+  Bait:
+    Enable_Auto_Hook: true     # 抛竿时从背包自动挂饵（优先挂上次用的那种）
+    Enable_Check_On_Catch: true  # true：只有钓上了才扣饵；false：上钩就扣饵（钓没钓上都扣）
+  Fish:
+    Default_Power: 20          # 鱼没写 Power 时的力道
+    Default_Max_Power: 100     # 鱼没写 Max_Power 时的脱钩阈值
+    Default_Exp: 1
+    Default_Type: SQUID        # 搏鱼时水下跟着鱼走的实体
+    Enable_Name: true          # 钓鱼过程中显示鱼名
+    Enable_Aggresive: true     # 鱼更爱挣扎
+    Enable_Clever: true        # 收线时鱼会突然掉头猛拉
+    Default_Chance_Turn_Around: 10
+    Format_Name: '{fish}'
+  Treasure:
+    Enable_Replace_Fish: true  # true：杂物和鱼一起抽；false：只抽鱼，杂物钓不到
+  Fishing:
+    Enable_Realistic: true     # 拟真搏鱼；false 时上钩直接按成功率判定
+    Enable_Auto_Catch: false   # 咬钩后自动收竿。防挂机要求关掉，写 true 时控制台会警告
+    Max_Level: 30
+    Max_Bonus_Efficiency: 20   # 满级时捕获率 +20 个百分点
+    Max_Bonus_Endurance: 50    # 满级时张力上限 +50%
+    Max_Bonus_Speed: 50        # 满级时收线速度 +50%
+    Level_Max_Bonus_Efficiency: 30   # 几级拿满加成（之前按等级比例）
+    Level_Max_Bonus_Endurance: 30
+    Level_Max_Bonus_Speed: 30
+    Formula_Exp_A: 2           # 升下一级要 A·L² + B·L + C 经验，L 是当前等级
+    Formula_Exp_B: 10
+    Formula_Exp_C: 40
+    Information_Type: ACTIONBAR   # 钓鱼过程的文字显示在 ACTIONBAR 或 BOSSBAR（装了 ShadowUI 的玩家看 HUD）
+    Format_Distance: '&f距离 &e{distance}m'
+    Format_Tension: '&f张力 {tension_bar}'
+    Format_Power: '&f鱼力 {power_bar}'
+    Format_Name: '&b{fish}'
+  BossBar:
+    Color: BLUE
+    Style: SOLID
+
+  # ---------------- 本插件新增 ----------------
+  Shadow:
+    Import_DreamFish: true     # 第一次启动时，如果有 plugins/DreamFish/ 就把它整个复制过来
+    Economy: command           # 卖鱼加钱：command（执行下面的命令）或 vault
+    Sell_Command: 'geco give {player} {amount}'
+    Sell_Rounding: FLOOR       # 金额取整：FLOOR 向下、ROUND 四舍五入、CEIL 向上、NONE 不取整
+    Sell_Rounding_Digits: 0    # 保留几位小数
+    Log_Sales: true            # 每笔卖鱼写一行到 plugins/ShadowFish/logs/sales-日期.log
+    Bait_Sell_Ratio: 0.5       # 卖饵的回收价 = 饵的 Price × 这个比例（买饵要 Vault）
+    Junk_Types: [杂项]         # Type 是这些的条目算杂物（材料不是生鱼的也算），图鉴鱼种数不算杂物
+    Test_Commands: false       # /dreamfish test …，只在测试服打开
+    Anti_Afk:
+      Enable: true
+      Min_Move: 0.3            # 移动不到这么多格
+      Min_Rotate: 3.0          # 且视角转动不到这么多度，算「没动」
+      Max_Idle_Casts: 5        # 连续这么多竿没动就不再出鱼
+      Afk_Placeholder: ''      # 可选：比如 iAFK 的 PAPI 变量，结果等于 Afk_Value 时不出鱼
+      Afk_Value: 'true'
+    ShadowUI:
+      Menu: true               # 装了 ShadowUI 的玩家用和风像素面板（其他人用箱子界面）
+      Hud: true                # 装了 ShadowUI 的玩家搏鱼时看 HUD（其他人看 actionbar / bossbar）
+      Theme: wafu             # 面板主题 panels/<名字>.json：wafu 和风像素，plain 不用贴图
+    Fight:
+      Show_Entity: true        # 搏鱼时在水下放一个跟着鱼走的实体（Fish.Default_Type）
+      Timeout_Seconds: 60
+      Start_Distance: 12       # 鱼钩离你太近时，搏鱼起始距离至少按这么多米算

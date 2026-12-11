@@ -1,0 +1,22 @@
+{
+  "_说明": "不用贴图的朴素主题：ShadowUI 自己画按钮，客户端不需要资源包。HUD 的条用文字画。",
+  "textures": false,
+  "prefix": "shadowfish/wafu/",
+  "pixelSnap": true,
+  "colors": {
+    "title": "#FFD27F",
+    "text": "#FFFFFF",
+    "muted": "#AAAAAA",
+    "price": "#FFAA00",
+    "bid": "#55FF55",
+    "button": "#FFFFFF",
+    "buttonHover": "#FFFFA0",
+    "buttonDisabled": "#A0A0A0",
+    "tab": "#DDDDDD",
+    "tabOn": "#FFD27F",
+    "input": "#FFFFFF",
+    "placeholder": "#888888",
+    "textShadow": "true",
+    "hudText": "#FFFFFF"
+  }
+}

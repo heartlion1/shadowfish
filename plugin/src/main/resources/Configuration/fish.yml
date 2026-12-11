@@ -1,0 +1,230 @@
+# 鱼和杂物（样例，键名照 DreamFish 的 fish.yml）。把你自己的 fish.yml 放进来会直接覆盖这份。
+# 每个顶层键是一个条目 id：
+#   Name 显示名（就是物品名）  Material/Data 物品  Type 类型文字  Average_Length/Average_Weight 平均体长/体重
+#   Price 卖价  Exp 经验  Power/Max_Power 拟真搏鱼的力道和脱钩阈值
+#   Bait.<饵id>.Possibility/Success_Rate 挂这种饵时的权重和成功率（%）——没写这种饵的条目挂它时钓不到
+#   Requirement.Level 等级门槛  Requirement.Permission 权限门槛（钓获时判定）
+#   As_Bait 自己也能当饵（活饵，id 就是条目 id）  Buyable 能在买饵页买  Shiny Unbreakable Flags
+#   Lores  Messages 钓获时发给玩家的话  Commands 钓获时控制台执行（<player> 换成玩家名）
+彩虹鱼:
+  Name: '&d彩虹鱼'
+  Material: RAW_FISH
+  Data: 0
+  Type: 小型鱼
+  Average_Length: 18
+  Average_Weight: 0.4
+  Price: 3
+  Exp: 2
+  Bait:
+    谷物: {Possibility: 40, Success_Rate: 90}
+    蚯蚓: {Possibility: 20, Success_Rate: 90}
+  Lores: ['&7鳞片在阳光下会变色。']
+  Commands:
+  - 'q e <player> fishing_tutor.catch'
+  - 'q e <player> fishing_dex.got_彩虹鱼'
+苦鱼:
+  Name: '&7苦鱼'
+  Material: RAW_FISH
+  Data: 0
+  Type: 保守类型
+  Average_Length: 22
+  Average_Weight: 0.6
+  Price: 2
+  Exp: 1
+  Bait:
+    谷物: {Possibility: 50, Success_Rate: 95}
+  Lores: ['&7味道很苦，只能拿去卖。']
+  Commands:
+  - 'q e <player> fishing_tutor.catch'
+  - 'q e <player> fishing_dex.got_苦鱼'
+小龙虾:
+  Name: '&c小龙虾'
+  Material: RAW_FISH
+  Data: 2
+  Type: 甲壳
+  Average_Length: 10
+  Average_Weight: 0.1
+  Price: 4
+  Exp: 2
+  As_Bait: true
+  Buyable: true
+  Bait:
+    蚯蚓: {Possibility: 30, Success_Rate: 85}
+    饵料: {Possibility: 20, Success_Rate: 85}
+  Lores: ['&7活的，可以挂在钩上当饵。']
+  Commands:
+  - 'q e <player> fishing_dex.got_小龙虾'
+鲈鱼:
+  Name: '&a鲈鱼'
+  Material: RAW_FISH
+  Data: 0
+  Type: 保守类型
+  Average_Length: 40
+  Average_Weight: 1.5
+  Price: 8
+  Exp: 5
+  Power: 25
+  Bait:
+    蚯蚓: {Possibility: 25, Success_Rate: 75}
+    饵料: {Possibility: 30, Success_Rate: 80}
+    小龙虾: {Possibility: 40, Success_Rate: 85}
+  Requirement:
+    Level: 3
+  Lores: ['&7河口常见的鱼。']
+  Commands:
+  - 'q e <player> fishing_dex.got_鲈鱼'
+三文鱼:
+  Name: '&6三文鱼'
+  Material: RAW_FISH
+  Data: 1
+  Type: 保守类型
+  Average_Length: 70
+  Average_Weight: 4
+  Price: 18
+  Exp: 9
+  Power: 35
+  Bait:
+    红蚯蚓: {Possibility: 30, Success_Rate: 70}
+    小龙虾: {Possibility: 20, Success_Rate: 70}
+  Requirement:
+    Level: 8
+  Lores: ['&7逆流而上的鱼。']
+  Commands:
+  - 'q e <player> fishing_dex.got_三文鱼'
+河豚:
+  Name: '&e河豚'
+  Material: RAW_FISH
+  Data: 3
+  Type: 神秘
+  Average_Length: 25
+  Average_Weight: 1
+  Price: 15
+  Exp: 6
+  Power: 30
+  Bait:
+    红蚯蚓: {Possibility: 15, Success_Rate: 65}
+    圈养的鱼干: {Possibility: 10, Success_Rate: 65}
+  Requirement:
+    Level: 10
+  Shiny: true
+  Lores: ['&7鼓起来的时候别碰它。']
+  Messages: ['&e河豚气鼓鼓地瞪着你。']
+  Commands:
+  - 'q e <player> fishing_dex.got_河豚'
+金枪鱼:
+  Name: '&b金枪鱼'
+  Material: RAW_FISH
+  Data: 1
+  Type: 保守类型
+  Average_Length: 150
+  Average_Weight: 60
+  Price: 60
+  Exp: 20
+  Power: 50
+  Max_Power: 130
+  Bait:
+    谷物: {Possibility: 5, Success_Rate: 50}
+    圈养的鱼干: {Possibility: 30, Success_Rate: 60}
+  Requirement:
+    Level: 12
+  Lores: ['&7外海的游泳健将。']
+  Commands:
+  - 'q e <player> fishing_dex.got_金枪鱼'
+大白鲨:
+  Name: '&f大白鲨'
+  Material: RAW_FISH
+  Data: 0
+  Type: 远古鱼
+  Average_Length: 450
+  Average_Weight: 1100
+  Price: 500
+  Exp: 80
+  Power: 70
+  Max_Power: 160
+  Bait:
+    机械饵: {Possibility: 10, Success_Rate: 40}
+  Requirement:
+    Level: 16
+  Shiny: true
+  Lores: ['&7深海的霸主。']
+  Messages: ['&6你和大白鲨搏斗了很久，终于把它拉了上来！']
+  Commands:
+  - 'q e <player> fishing_dex.got_大白鲨'
+  - 'ns add <player> 深海猎手'
+鲟鱼:
+  Name: '&3鲟鱼'
+  Material: RAW_FISH
+  Data: 1
+  Type: 远古鱼
+  Average_Length: 200
+  Average_Weight: 90
+  Price: 220
+  Exp: 50
+  Power: 55
+  Max_Power: 140
+  Bait:
+    机械饵: {Possibility: 25, Success_Rate: 55}
+  Requirement:
+    Level: 16
+  Lores: ['&7活化石。']
+  Commands:
+  - 'q e <player> fishing_dex.got_鲟鱼'
+巨齿鲨:
+  Name: '&4巨齿鲨'
+  Material: RAW_FISH
+  Data: 0
+  Type: 远古鱼
+  Average_Length: 1500
+  Average_Weight: 30000
+  Price: 3000
+  Exp: 300
+  Power: 90
+  Max_Power: 200
+  Bait:
+    谷物: {Possibility: 1, Success_Rate: 5}
+    幸运苹果: {Possibility: 5, Success_Rate: 20}
+  Requirement:
+    Level: 25
+  Shiny: true
+  Lores: ['&7只存在于传说里。']
+  Messages: ['&4&l海面下有个巨大的影子……']
+  Commands:
+  - 'q e <player> fishing_dex.got_巨齿鲨'
+  - 'ns add <player> 传说渔夫'
+海草:
+  Name: '&2海草'
+  Material: VINE
+  Type: 植物
+  Average_Length: 60
+  Average_Weight: 0.2
+  Price: 0.5
+  Exp: 0.5
+  Bait:
+    谷物: {Possibility: 10, Success_Rate: 100}
+    蚯蚓: {Possibility: 10, Success_Rate: 100}
+  Lores: ['&7缠在鱼钩上的海草。']
+破靴子:
+  Name: '&8破靴子'
+  Material: LEATHER_BOOTS
+  Type: 杂项
+  Average_Length: 30
+  Average_Weight: 0.8
+  Price: 0.2
+  Exp: 0.5
+  Bait:
+    谷物: {Possibility: 8, Success_Rate: 100}
+    蚯蚓: {Possibility: 8, Success_Rate: 100}
+    饵料: {Possibility: 8, Success_Rate: 100}
+  Lores: ['&7不知道是谁丢的。']
+金锭:
+  Name: '&6沉船里的金锭'
+  Material: GOLD_INGOT
+  Type: 杂项
+  Average_Length: 10
+  Average_Weight: 1
+  Price: 40
+  Exp: 3
+  Bait:
+    圈养的鱼干: {Possibility: 3, Success_Rate: 100}
+    机械饵: {Possibility: 5, Success_Rate: 100}
+  Lores: ['&7沉船里漂出来的。']

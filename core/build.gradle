@@ -1,0 +1,7 @@
+// 不依赖 Bukkit 的核心：配置解析、抽鱼、搏鱼模拟、等级公式、防挂机、数据库存储。可以在任何 JVM 上单元测试。
+dependencies {
+    // 服务器自带 snakeyaml；core 只在测试里用它读示例配置
+    testImplementation 'org.yaml:snakeyaml:1.19'
+    testImplementation 'com.h2database:h2:2.2.224'
+    testImplementation 'org.xerial:sqlite-jdbc:3.46.1.3'
+}

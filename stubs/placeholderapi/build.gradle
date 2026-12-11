@@ -1,0 +1,18 @@
+// PlaceholderAPI 的编译桩（构建环境下载不到真 jar）：只写本插件用到的类和方法，签名照 PlaceholderAPI 2.10/2.11 的公开 API。
+// 只 compileOnly，绝不打进插件；服务器上用的是真的 PlaceholderAPI。
+dependencies {
+    compileOnly 'org.spigotmc:spigot-api:1.12.2-R0.1-SNAPSHOT'
+}
+repositories {
+    maven {
+        url = uri("${rootDir}/libs/maven-repo")
+        content { includeGroup 'org.spigotmc' }
+    }
+}
+configurations.all {
+    resolutionStrategy.eachDependency { d ->
+        if (d.requested.group == 'net.md-5' && d.requested.name == 'bungeecord-chat' && d.requested.version.endsWith('-SNAPSHOT')) {
+            d.useVersion '1.16-R0.4'
+        }
+    }
+}

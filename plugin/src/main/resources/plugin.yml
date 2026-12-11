@@ -1,0 +1,24 @@
+name: ShadowFish
+version: ${version}
+main: com.heartlion.shadowfish.plugin.ShadowFishPlugin
+author: heartlion
+description: 和风像素钓鱼（ShadowUI 前置），兼容 DreamFish 的 fish.yml / bait.yml / 语言文件
+softdepend: [ShadowUIPlugin, Vault, PlaceholderAPI, SkillAPI]
+commands:
+  shadowfish:
+    description: 钓鱼主指令
+    aliases: [dreamfish, sfish]
+  bait:
+    description: 鱼饵指令
+permissions:
+  dreamfish.command.menu: {default: true}
+  dreamfish.command.help: {default: true}
+  dreamfish.command.stats: {default: true}
+  dreamfish.command.stats.other: {default: op}
+  dreamfish.command.list: {default: true}
+  dreamfish.command.bait: {default: true}
+  dreamfish.command.reload: {default: op}
+  dreamfish.command.load: {default: op}
+  dreamfish.command.level: {default: op}
+  dreamfish.command.exp: {default: op}
+  dreamfish.command.test: {default: op}

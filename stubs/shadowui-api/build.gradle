@@ -1,0 +1,19 @@
+// ShadowUI 1.12.2 服务端 API 的编译桩：只有本插件用到的类和方法签名（照 v1.1 发布的 jar 用 javap 核对过），
+// 没有 ShadowUI 的实现代码。只用于没有真 jar 时编译，绝不打进插件。
+dependencies {
+    compileOnly 'org.spigotmc:spigot-api:1.12.2-R0.1-SNAPSHOT'
+    compileOnly 'com.google.code.gson:gson:2.2.4'
+}
+repositories {
+    maven {
+        url = uri("${rootDir}/libs/maven-repo")
+        content { includeGroup 'org.spigotmc' }
+    }
+}
+configurations.all {
+    resolutionStrategy.eachDependency { d ->
+        if (d.requested.group == 'net.md-5' && d.requested.name == 'bungeecord-chat' && d.requested.version.endsWith('-SNAPSHOT')) {
+            d.useVersion '1.16-R0.4'
+        }
+    }
+}

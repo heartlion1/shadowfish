@@ -1,0 +1,25 @@
+# Gradle / build output
+.gradle/
+build/
+out/
+run/
+*.class
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+
+# spigot-api jar 不入库：自己放到 libs/maven-repo 里（见 README「构建」）
+libs/maven-repo/**/*.jar

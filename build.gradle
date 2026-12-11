@@ -1,0 +1,25 @@
+// 所有模块以 Java 8 字节码发布（--release 8）：网易 1.12.2 服务器跑 JDK 1.8。
+subprojects { p ->
+    apply plugin: 'java-library'
+
+    repositories {
+        mavenCentral()
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 8
+        options.compilerArgs += ['-Xlint:all', '-Xlint:-options', '-Xlint:-serial', '-Xlint:-processing', '-Xlint:-deprecation']
+    }
+
+    dependencies {
+        testImplementation platform('org.junit:junit-bom:5.10.2')
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+        testLogging { events 'failed'; exceptionFormat 'full' }
+    }
+}

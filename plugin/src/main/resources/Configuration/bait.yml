@@ -1,0 +1,56 @@
+# 鱼饵（样例，键名照 DreamFish 的 bait.yml）。把你自己的 bait.yml 放进来会直接覆盖这份。
+# 每个顶层键是饵的 id（fish.yml 里每条鱼的 Bait 下面写的就是这个 id）：
+#   Name 显示名（& 色码）  Material/Data 物品  Shiny 附魔光泽  Unbreakable 无法破坏
+#   Buyable 能不能在买饵页买  Price 买价（卖饵回收价 = Price × Shadow.Bait_Sell_Ratio）
+#   Requirement.Level / Permission 挂饵门槛  Enchantment 附魔（DURABILITY:1）  Flags 隐藏标记（HIDE_ENCHANTS…）  Lores
+谷物:
+  Name: '&f谷物'
+  Material: SEEDS
+  Buyable: true
+  Price: 1
+  Lores: ['&7最普通的鱼饵，浅水的小鱼都爱吃。']
+蚯蚓:
+  Name: '&6蚯蚓'
+  Material: SPIDER_EYE
+  Buyable: true
+  Price: 3
+  Lores: ['&7翻土时挖到的，肉食的鱼会上钩。']
+饵料:
+  Name: '&e饵料'
+  Material: BREAD
+  Buyable: true
+  Price: 5
+  Lores: ['&7调过味的饵团。']
+红蚯蚓:
+  Name: '&c红蚯蚓'
+  Material: FERMENTED_SPIDER_EYE
+  Buyable: true
+  Price: 12
+  Requirement:
+    Level: 8
+  Lores: ['&7更活跃，能引来深一点的鱼。']
+圈养的鱼干:
+  Name: '&b圈养的鱼干'
+  Material: COOKED_FISH
+  Buyable: true
+  Price: 20
+  Requirement:
+    Level: 12
+  Lores: ['&7大鱼闻到就会游过来。']
+机械饵:
+  Name: '&9机械饵'
+  Material: PRISMARINE_SHARD
+  Shiny: true
+  Buyable: true
+  Price: 60
+  Requirement:
+    Level: 15
+  Enchantment: ['DURABILITY:1']
+  Flags: [HIDE_ENCHANTS]
+  Lores: ['&7会发光的金属饵，深海的东西才吃。']
+幸运苹果:
+  Name: '&d幸运苹果'
+  Material: GOLDEN_APPLE
+  Buyable: false
+  Price: 200
+  Lores: ['&7传说能钓到远古的鱼。']

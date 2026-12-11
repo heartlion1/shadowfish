@@ -1,0 +1,58 @@
+// ShadowFish 服务端插件：Java 8 字节码，对真实的 spigot-api 1.12.2 编译（libs/maven-repo 里那份，仓库里不入库）。
+repositories {
+    maven {
+        url = uri("${rootDir}/libs/maven-repo")
+        content { includeGroup 'org.spigotmc' }
+    }
+}
+
+configurations {
+    shade
+    implementation.extendsFrom shade
+    // spigot-api 1.12.2 依赖的 bungeecord-chat:1.12-SNAPSHOT 已经从快照仓库清掉，改用 Maven Central 上的正式版。
+    all {
+        resolutionStrategy.eachDependency { d ->
+            if (d.requested.group == 'net.md-5' && d.requested.name == 'bungeecord-chat' && d.requested.version.endsWith('-SNAPSHOT')) {
+                d.useVersion '1.16-R0.4'
+            }
+        }
+    }
+}
+
+dependencies {
+    shade project(':core')
+    compileOnly 'org.spigotmc:spigot-api:1.12.2-R0.1-SNAPSHOT'
+    testImplementation 'org.spigotmc:spigot-api:1.12.2-R0.1-SNAPSHOT'
+    compileOnly 'com.google.code.gson:gson:2.2.4'
+    testImplementation 'com.google.code.gson:gson:2.2.4'
+    testImplementation 'org.yaml:snakeyaml:1.19'
+    // PlaceholderAPI：手写的编译桩（下载站在构建环境里打不开），只编译，不打包。
+    compileOnly project(':stubs:placeholderapi')
+    // ShadowUI（软依赖）：只编译，不打包。
+    def shadowuiJar = providers.gradleProperty('shadowuiJar')
+    if (shadowuiJar.isPresent()) {
+        compileOnly files(shadowuiJar.get())
+    } else {
+        compileOnly project(':stubs:shadowui-api')
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('plugin.yml') {
+        expand version: project.version
+    }
+}
+
+tasks.named('test') {
+    systemProperty 'shadowfish.resources', "${projectDir}/src/main/resources"
+}
+
+jar {
+    archiveBaseName = 'ShadowFish'
+    dependsOn configurations.shade
+    from { configurations.shade.collect { it.isDirectory() ? it : zipTree(it) } } {
+        exclude 'META-INF/MANIFEST.MF'
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}

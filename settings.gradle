@@ -1,0 +1,11 @@
+// ShadowFish 钓鱼：core 不依赖 Bukkit（配置解析、抽鱼、搏鱼、等级、存储），plugin 是 1.12.2 Bukkit 插件。
+rootProject.name = 'shadowfish'
+
+include 'core'
+include 'plugin'
+include 'stubs:placeholderapi'
+
+// ShadowUI 1.12.2 API 的编译桩（compileOnly，不打包）。用 -PshadowuiJar=... 对真 jar 编译时不需要它。
+if (!providers.gradleProperty('shadowuiJar').isPresent()) {
+    include 'stubs:shadowui-api'
+}
