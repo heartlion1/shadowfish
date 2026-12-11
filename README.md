@@ -19,8 +19,9 @@
   搏鱼时鱼钩（和一个可选的水下实体）会跟着鱼在水里移动，别的玩家也看得到。
 - **等级**：经验公式和计划一致（`A·lv² + B·lv + C`），满级 30；等级给捕获率、张力上限、收线速度加成。
 - **防挂机**：连续几竿站着不动不转视角就不出鱼；也可以接 iAFK 之类插件的 PAPI 变量。
-- **卖鱼**：默认执行命令加钱（`Sell_Command`，比如 `geco give {player} {amount}`），也可以走 Vault；每笔写日志。
-  **买饵、卖饵**需要 Vault。
+- **基本货币走 Vault**：卖鱼、买饵、卖饵都通过 Vault（GemsEconomy 之类注册到 Vault 的经济插件都行）；每笔卖鱼写日志。
+  卖鱼也可以改成执行命令（`Economy: command` + `Sell_Command`，比如 `geco give {player} {amount}`）。
+  没有可用的 Vault 经济时，卖鱼前就提示，鱼不会被拿走。
 - **数据**：SQLite（单服）或 MySQL（多个子服共用，`Server_Identifier` 做表名前缀）；定时、下线、关服都会存。
   数据库读失败的玩家不会被写回，避免空数据覆盖真进度。数据库口令只在 config.yml 里读，不写日志。
 - **PlaceholderAPI**：`%dreamfish_xxx%` 和 `%shadowfish_xxx%` 都能用：

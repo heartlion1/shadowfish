@@ -82,11 +82,16 @@ public final class FishSettings {
 
     // Shadow（本插件新增）
     public String sellCommand = "geco give {player} {amount}";
-    public String economy = "command";
+    public String economy = "vault";
     public String rounding = "FLOOR";
     public int roundingDigits = 0;
     public boolean logSales = true;
     public boolean testCommands = false;
+    /** 卖鱼走 Vault（默认）还是执行 Sell_Command。 */
+    public boolean sellByCommand() {
+        return "command".equals(economy);
+    }
+
     public double baitSellRatio = 0.5;
     public final List<String> junkTypes = new ArrayList<String>();
     public boolean antiAfk = true;
@@ -185,6 +190,9 @@ public final class FishSettings {
         Node sh = c.node("Shadow");
         s.sellCommand = sh.string("Sell_Command", s.sellCommand);
         s.economy = sh.string("Economy", s.economy).trim().toLowerCase(Locale.ROOT);
+        if (!s.economy.equals("command")) {
+            s.economy = "vault"; // 只认 command，其他写法一律按 Vault
+        }
         s.rounding = sh.string("Sell_Rounding", s.rounding).trim().toUpperCase(Locale.ROOT);
         s.roundingDigits = Math.max(0, Math.min(4, sh.integer("Sell_Rounding_Digits", s.roundingDigits)));
         s.logSales = sh.bool("Log_Sales", s.logSales);

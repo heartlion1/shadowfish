@@ -67,6 +67,8 @@ class EntryParserTest {
         assertFalse(s.autoCatch);
         assertFalse(s.testCommands);
         assertEquals("geco give {player} {amount}", s.sellCommand);
+        assertEquals("vault", s.economy);
+        assertFalse(s.sellByCommand());
         assertFalse(s.mysql());
         assertEquals("shadowfish_", s.tablePrefix());
         assertTrue(s.formats.containsKey("Distance"));

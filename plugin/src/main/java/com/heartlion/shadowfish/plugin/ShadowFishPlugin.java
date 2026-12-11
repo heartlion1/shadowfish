@@ -131,6 +131,14 @@ public final class ShadowFishPlugin extends JavaPlugin {
         for (Player online : Bukkit.getOnlinePlayers()) {
             players.join(online);
         }
+        // 经济插件可能比本插件晚启用，等服务器加载完再看 Vault
+        Bukkit.getScheduler().runTask(this, () -> {
+            if (!vault.ready()) {
+                getLogger().warning("没找到可用的 Vault 经济："
+                        + (registry.settings.sellByCommand() ? "" : "卖鱼、") + "买饵、卖饵会提示玩家没有经济插件。"
+                        + "装上 Vault 和一个经济插件后重启即可。");
+            }
+        });
         getLogger().info("ShadowFish 已启用：" + reg.fish.size() + " 种鱼/杂物，" + reg.baits.size() + " 种饵"
                 + (ui != null ? "，已接上 ShadowUI" : "，没找到 ShadowUI（用箱子菜单和文字搏鱼条）"));
     }

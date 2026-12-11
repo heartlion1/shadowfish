@@ -76,7 +76,7 @@ Menu:
   Sold_Fish: '{prefix}&a卖了 {amount} 条鱼，得到 {total} {currency}。'
   Sold_Bait: '{prefix}&a卖了 {amount} 个 {bait}&a，得到 {total} {currency}。'
   Not_Enough_Money: '{prefix}&c钱不够，要 {price} {currency}。'
-  No_Economy: '{prefix}&c服务器没有可用的经济插件（买饵需要 Vault）。'
+  No_Economy: '{prefix}&c服务器没有可用的经济插件（买卖要通过 Vault）。'
   Sell_Failed: '{prefix}&c加钱失败，鱼已经退回背包。'
   Main_Player: '&b我的数据'
   Main_Career: '&b钓鱼图鉴'

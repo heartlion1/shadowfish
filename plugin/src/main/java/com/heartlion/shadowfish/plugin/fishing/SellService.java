@@ -26,7 +26,7 @@ import org.bukkit.inventory.ItemStack;
 /**
  * 卖鱼、买饵、卖饵。
  * <ul>
- *   <li>卖鱼：先把鱼从背包拿走，再加钱（Shadow.Economy = command 时执行 Sell_Command 模板，vault 时走 Vault）；
+ *   <li>卖鱼：先把鱼从背包拿走，再加钱（默认 Shadow.Economy = vault 走 Vault；写 command 时执行 Sell_Command 模板）；
  *       Vault 加钱失败会把鱼退回。每笔写一行到 logs/sales-日期.log。</li>
  *   <li>买饵、卖饵：要 Vault（GemsEconomy 之类注册到 Vault 也行）。卖饵回收价 = Price × Bait_Sell_Ratio。</li>
  * </ul>
@@ -80,6 +80,10 @@ public final class SellService {
 
     /** 卖掉背包里的鱼。onlyId 为 null 时卖全部。返回卖掉的条数。 */
     public int sellFish(Player p, String onlyId) {
+        if (!s().sellByCommand() && !plugin.vault().ready()) {
+            plugin.lang().send(p, "Menu.No_Economy");
+            return 0;
+        }
         List<ItemStack> taken = new ArrayList<ItemStack>();
         ItemStack[] contents = p.getInventory().getStorageContents();
         double raw = 0;
@@ -124,7 +128,7 @@ public final class SellService {
         if (total <= 0) {
             return true;
         }
-        if ("vault".equalsIgnoreCase(s().economy)) {
+        if (!s().sellByCommand()) {
             return plugin.vault().deposit(p, total);
         }
         String cmd = s().sellCommand.replace("{player}", p.getName()).replace("<player>", p.getName())

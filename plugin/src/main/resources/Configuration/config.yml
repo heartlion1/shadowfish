@@ -83,8 +83,8 @@ Configuration:
   # ---------------- 本插件新增 ----------------
   Shadow:
     Import_DreamFish: true     # 第一次启动时，如果有 plugins/DreamFish/ 就把它整个复制过来
-    Economy: command           # 卖鱼加钱：command（执行下面的命令）或 vault
-    Sell_Command: 'geco give {player} {amount}'
+    Economy: vault             # 基本货币：vault（默认，卖鱼、买饵、卖饵都走 Vault）或 command（卖鱼改成执行下面的命令）
+    Sell_Command: 'geco give {player} {amount}'   # 只在 Economy: command 时用；买卖饵始终走 Vault
     Sell_Rounding: FLOOR       # 金额取整：FLOOR 向下、ROUND 四舍五入、CEIL 向上、NONE 不取整
     Sell_Rounding_Digits: 0    # 保留几位小数
     Log_Sales: true            # 每笔卖鱼写一行到 plugins/ShadowFish/logs/sales-日期.log
